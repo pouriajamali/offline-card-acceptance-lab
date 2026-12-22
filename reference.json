@@ -1,0 +1,89 @@
+{
+  "currency": "EUR",
+  "unit": "cent",
+  "simulation": true,
+  "cap": 100000,
+  "share": 25000,
+  "price": 2500,
+  "cases": [
+    {
+      "policy": "OnUpload",
+      "accepted": 10,
+      "first": 100000,
+      "before": 80000,
+      "after": 105000,
+      "series": [
+        80000,
+        82500,
+        85000,
+        87500,
+        90000,
+        92500,
+        95000,
+        97500,
+        100000,
+        102500,
+        105000
+      ]
+    },
+    {
+      "policy": "WholeBatch",
+      "accepted": 0,
+      "first": 100000,
+      "before": 80000,
+      "after": 80000,
+      "series": [
+        80000,
+        80000,
+        80000,
+        80000,
+        80000,
+        80000,
+        80000,
+        80000,
+        80000,
+        80000,
+        80000
+      ]
+    },
+    {
+      "policy": "PerApproval",
+      "accepted": 8,
+      "first": 100000,
+      "before": 80000,
+      "after": 100000,
+      "series": [
+        80000,
+        82500,
+        85000,
+        87500,
+        90000,
+        92500,
+        95000,
+        97500,
+        100000,
+        100000,
+        100000
+      ]
+    }
+  ],
+  "passed": [
+    "OnUpload accepted 10/10, EUR 1050 pending",
+    "WholeBatch accepted 0/10, EUR 800 pending",
+    "PerApproval accepted 8/10, EUR 1000 pending",
+    "One cent over the local share is blocked",
+    "Upload retry alone frees nothing",
+    "Unknown approval rejected",
+    "Duplicate approval for one sale frees its value once",
+    "Lost allowance update leaves till closed",
+    "Pre-commit exception rolled back, committed approval survived reopen",
+    "Wrong terminal cannot spend another terminal\u0027s grant",
+    "Out-of-order and duplicate updates preserve exactly EUR 50",
+    "Duplicate and conflicting sale identifiers cannot add spend",
+    "Reopen and replay cannot restore spent allowance",
+    "Second sync credits only the new approval",
+    "Fixed shares can block a busy till while other tills have room",
+    "Unequal purchases restore cents, not a transaction count",
+    "Two writers competing for the same EUR 250 share admit one EUR 150 sale"
+  ]
+}
