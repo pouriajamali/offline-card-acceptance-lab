@@ -2,6 +2,7 @@ bin/
 obj/
 runs/
 results.json
+/json-replay.json
 *.db
 *.db-*
 .vs/

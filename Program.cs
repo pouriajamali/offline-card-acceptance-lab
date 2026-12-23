@@ -107,3 +107,6 @@ Console.WriteLine($"{passed.Count} checks passed. Full trace matches reference.j
 var extra = BoundaryChecks.Run(folder);
 File.WriteAllText("results.json", json);
 Console.WriteLine($"{extra} additional checks passed. Reference report written to results.json.");
+
+var replayChecks = JsonReplay.Run(folder);
+Console.WriteLine($"{replayChecks} JSON checks passed. Replay written to json-replay.json.");

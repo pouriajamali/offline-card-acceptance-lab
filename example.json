@@ -1,0 +1,181 @@
+{
+  "simulation": true,
+  "runtime": "10.0.16",
+  "unit": "EUR cents",
+  "price": 2500,
+  "cap": 100000,
+  "cases": [
+    {
+      "mode": "default",
+      "wire": "{\u0022Till\u0022:1,\u0022CumulativeCents\u0022:20000,\u0022CumulativeCents\u0022:25000}",
+      "rejected": false,
+      "afterParse": 25000,
+      "room": 25000,
+      "accepted": 10,
+      "pending": [
+        80000,
+        82500,
+        85000,
+        87500,
+        90000,
+        92500,
+        95000,
+        97500,
+        100000,
+        102500,
+        105000
+      ],
+      "sales": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "mode": "strict",
+      "wire": "{\u0022Till\u0022:1,\u0022CumulativeCents\u0022:20000,\u0022CumulativeCents\u0022:25000}",
+      "rejected": true,
+      "afterParse": 0,
+      "room": 0,
+      "accepted": 0,
+      "pending": [
+        80000,
+        80000,
+        80000,
+        80000,
+        80000,
+        80000,
+        80000,
+        80000,
+        80000,
+        80000,
+        80000
+      ],
+      "sales": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "mode": "retry",
+      "wire": "{\u0022Till\u0022:1,\u0022CumulativeCents\u0022:20000,\u0022CumulativeCents\u0022:25000}",
+      "rejected": true,
+      "afterParse": 0,
+      "room": 20000,
+      "accepted": 8,
+      "pending": [
+        80000,
+        82500,
+        85000,
+        87500,
+        90000,
+        92500,
+        95000,
+        97500,
+        100000,
+        100000,
+        100000
+      ],
+      "sales": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "mode": "reverse",
+      "wire": "{\u0022Till\u0022:1,\u0022CumulativeCents\u0022:25000,\u0022CumulativeCents\u0022:20000}",
+      "rejected": false,
+      "afterParse": 20000,
+      "room": 20000,
+      "accepted": 8,
+      "pending": [
+        80000,
+        82500,
+        85000,
+        87500,
+        90000,
+        92500,
+        95000,
+        97500,
+        100000,
+        100000,
+        100000
+      ],
+      "sales": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "mode": "singleWrong",
+      "wire": "{\u0022Till\u0022:1,\u0022CumulativeCents\u0022:25000}",
+      "rejected": false,
+      "afterParse": 25000,
+      "room": 25000,
+      "accepted": 10,
+      "pending": [
+        80000,
+        82500,
+        85000,
+        87500,
+        90000,
+        92500,
+        95000,
+        97500,
+        100000,
+        102500,
+        105000
+      ],
+      "sales": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "checks": [
+    "Default parser accepts the last value. Sale 9 crosses the cap and 10 ends at EUR 1050.",
+    "Strict parser rejects the update. No retry means zero new offline sales at this till.",
+    "Clean replacement restores EUR 200 exactly once. Sales 9 and 10 are blocked.",
+    "Reversing the keys changes the default result.",
+    "One incorrect amount still passes strict parsing. The sender must be trusted."
+  ]
+}
