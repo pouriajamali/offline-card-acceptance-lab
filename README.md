@@ -1,5 +1,7 @@
 # Offline Card Acceptance Lab
 
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
 **Author and maintainer** — [Pouria Jamali](https://github.com/pouriajamali) · [v1.0.0](https://github.com/pouriajamali/offline-card-acceptance-lab/releases/tag/v1.0.0) · [MIT](LICENSE) · C# / .NET 10 · Local simulation
 
 A till uploads ten offline purchases. Eight approvals arrive before the link drops again. How many more €25 purchases can the cashier take without pushing the shop above €1,000 in unanswered payments?
