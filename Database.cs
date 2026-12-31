@@ -16,11 +16,12 @@ sealed class Database : IDisposable
             name == Lib ? library : IntPtr.Zero);
     }
 
-    public Database(string path)
+    public Database(string path, bool existingOnly = false)
     {
         try
         {
-            Check(sqlite3_open(path, out handle));
+            const int readWrite = 2, create = 4;
+            Check(sqlite3_open_v2(path, out handle, existingOnly ? readWrite : readWrite | create, 0));
             Exec("PRAGMA busy_timeout=5000; PRAGMA synchronous=FULL; PRAGMA foreign_keys=ON;");
         }
         catch
@@ -51,7 +52,7 @@ sealed class Database : IDisposable
         catch { Exec("ROLLBACK"); throw; }
     }
     public void Dispose() => Check(sqlite3_close(handle));
-    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] static extern int sqlite3_open([MarshalAs(UnmanagedType.LPUTF8Str)] string file, out IntPtr db);
+    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] static extern int sqlite3_open_v2([MarshalAs(UnmanagedType.LPUTF8Str)] string file, out IntPtr db, int flags, IntPtr vfs);
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] static extern int sqlite3_exec(IntPtr db, [MarshalAs(UnmanagedType.LPUTF8Str)] string sql, IntPtr callback, IntPtr ctx, IntPtr err);
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] static extern int sqlite3_prepare_v2(IntPtr db, [MarshalAs(UnmanagedType.LPUTF8Str)] string sql, int len, out IntPtr stmt, IntPtr tail);
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] static extern int sqlite3_step(IntPtr stmt);

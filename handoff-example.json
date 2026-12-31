@@ -1,0 +1,71 @@
+{
+  "simulation": true,
+  "unit": "EUR cents",
+  "cap": 100000,
+  "share": 25000,
+  "stages": [
+    {
+      "step": "before",
+      "oldAvailable": 4999,
+      "newAvailable": 0,
+      "shopPending": 95001
+    },
+    {
+      "step": "retired",
+      "oldAvailable": 0,
+      "newAvailable": 0,
+      "shopPending": 95001
+    },
+    {
+      "step": "activated",
+      "oldAvailable": 0,
+      "newAvailable": 4999,
+      "shopPending": 95001
+    },
+    {
+      "step": "spent",
+      "oldAvailable": 0,
+      "newAvailable": 0,
+      "shopPending": 100000
+    },
+    {
+      "step": "lateApproval",
+      "oldAvailable": 0,
+      "newAvailable": 13001,
+      "shopPending": 86999
+    },
+    {
+      "step": "full",
+      "oldAvailable": 0,
+      "newAvailable": 0,
+      "shopPending": 100000
+    }
+  ],
+  "checks": [
+    "Unequal purchases share one till",
+    "A purchase spends part of the approved credit before replacement",
+    "No retirement record means no replacement, regardless of elapsed time",
+    "Wrong identity or generation cannot spend or retire",
+    "Unaddressed calls and excess approval totals cannot release capacity",
+    "Retirement interrupted before commit",
+    "Rolled back retirement leaves the original terminal in control",
+    "Lost reply can be retried while both terminals are fenced",
+    "The receipt binds the request, source, destination and till",
+    "Activation interrupted before commit",
+    "A committed retirement survives failed activation and restart",
+    "Only EUR 49.99 moves and old sale IDs stay reserved",
+    "Duplicate requests and replies cannot refill a spent share",
+    "Late approval advances the new total once",
+    "The replacement stops at the shop limit",
+    "Reusing a device number cannot revive a previous generation",
+    "Only generation three spends the next approval",
+    "Provisioning and legacy opening cannot reset a managed shop",
+    "An unavailable ledger cannot be replaced with a fresh share",
+    "A timeout and restart leave the unretired terminal able to spend its own remainder",
+    "An approval during retirement is usable only after activation and delivery",
+    "Independent SQLite readback confirms four owners and four fully used shares",
+    "Concurrent purchase is either included before retirement or refused",
+    "Only one competing replacement receives the next generation",
+    "Only the winning replacement can use newly freed capacity"
+  ]
+}

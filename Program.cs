@@ -110,3 +110,6 @@ Console.WriteLine($"{extra} additional checks passed. Reference report written t
 
 var replayChecks = JsonReplay.Run(folder);
 Console.WriteLine($"{replayChecks} JSON checks passed. Replay written to json-replay.json.");
+
+var handoffChecks = HandoffChecks.Run(folder);
+Console.WriteLine($"{handoffChecks} handoff checks passed. Report written to handoff.json.");

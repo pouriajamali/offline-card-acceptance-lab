@@ -3,6 +3,7 @@ obj/
 runs/
 results.json
 /json-replay.json
+/handoff.json
 *.db
 *.db-*
 .vs/
